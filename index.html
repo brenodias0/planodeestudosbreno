@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Estudos · Concurso Procurador</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e3eefc;--c:#fff;--b:#d6e2f5;--n:#0e1a4a;--t:#3b4f7d;--p:#27498a;--l:#e4edfb;--ok:#2f7d5b;--w:#9a5b06;--wb:#fdf3e1;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*:before,*:after{box-sizing:inherit}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:linear-gradient(180deg,#e0edfd,#d9e8fb);min-height:100vh;font:15px/1.45 Inter,system-ui,sans-serif;color:var(--t)}
+h1,h2,h3{font-family:'Source Serif 4',Georgia,serif;color:var(--n);margin:0;font-weight:700}
+h1{font-size:38px;line-height:1.1}h2{font-size:22px;margin-bottom:8px}h3{font-size:17px}
+.app{display:flex;gap:0;max-width:1220px;margin:18px auto;background:rgba(255,255,255,.7);border-radius:24px;box-shadow:0 8px 40px #9db8e233;overflow:hidden;min-height:calc(100vh - 36px)}
+.sb{width:240px;flex:none;padding:26px 14px;border-right:1px solid var(--b);background:#f7faff;display:flex;flex-direction:column;gap:2px}
+.logo{font:700 32px 'Source Serif 4',Georgia,serif;color:var(--n);padding:0 12px}.logo small{display:block;font:500 11px Inter,sans-serif;letter-spacing:.08em;color:var(--t);margin:2px 0 18px}
+.sb a,.sheet a{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;color:var(--n);text-decoration:none;font-weight:500}
+.sb a.on,.sheet a.on{background:var(--l)}svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main{flex:1;padding:28px 30px 40px;min-width:0}
+.hd{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:20px}.hd p{margin:6px 0 0;font-size:17px}
+.sel{border:1px solid var(--b);border-radius:12px;background:#fff;padding:9px 14px;font-size:14px;color:var(--n);white-space:nowrap}
+.cd{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:18px 20px;margin-bottom:16px;min-width:0}
+.g2{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.g2>.cd,.g3>.cd{margin-bottom:0}.g2,.g3{margin-bottom:16px}
+.big{font:600 22px 'Source Serif 4',Georgia,serif;color:var(--t);margin:8px 0}.bar{height:9px;border-radius:9px;background:#e1e9f6;overflow:hidden}.bar i{display:block;height:100%;background:var(--p)}
+.bt,.bo{font:600 14px Inter,sans-serif;border-radius:10px;padding:10px 16px;cursor:pointer;border:1px solid var(--p);min-height:40px}.bt{background:var(--p);color:#fff}.bo{background:#fff;color:var(--n);border-color:var(--b)}.bt.big2{width:100%;font:700 20px 'Source Serif 4',Georgia,serif;padding:18px}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}.tabs button{font:500 14px Inter,sans-serif;border:1px solid var(--b);background:#fff;color:var(--n);border-radius:10px;padding:9px 14px;cursor:pointer}.tabs button.on{background:var(--p);color:#fff;border-color:var(--p)}
+input,select,textarea{font:inherit;color:var(--n);border:1px solid var(--b);border-radius:10px;padding:9px 11px;background:#fff;max-width:100%;min-height:40px}textarea{width:100%;min-height:80px}
+input[type=checkbox],input[type=radio]{min-height:0;width:20px;height:20px;accent-color:var(--p);flex:none}
+label.f{display:block;font-size:13px;font-weight:600;color:var(--n);margin:10px 0 4px}.f+input,.f+select,.f+textarea{width:100%}
+.row{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #e6edf8;color:var(--n)}.row:last-child{border:0}.row small{margin-left:auto;color:var(--t);white-space:nowrap}.row .x{margin-left:auto}
+.mut{color:var(--t)}.ch{display:inline-block;background:var(--l);color:var(--p);border-radius:8px;padding:2px 10px;font-size:13px;font-weight:600}
+.al{background:var(--wb);border:1px solid #f0d9a8;color:var(--w);border-radius:12px;padding:12px 16px;margin-bottom:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.al.ok{background:#e8f5ee;border-color:#bfe0cd;color:var(--ok)}
+.info{background:var(--l);border-left:4px solid var(--p);border-radius:12px;padding:14px 18px;margin-bottom:16px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal b{font-size:12px;font-weight:500;padding:6px 0}.cal button{aspect-ratio:1;max-height:48px;border:0;border-radius:10px;background:none;color:var(--n);font:inherit;cursor:pointer;position:relative}
+.cal button.sel{background:var(--p);color:#fff}.cal button.td{outline:2px solid var(--b)}.cal button.dot:after{content:'';position:absolute;bottom:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:5px;background:#7ba3e0}.cal button.m-descanso{color:#9aa8c4}.cal button.m-reduzido{background:#e9f0fc}.cal button.m-manutencao{background:#f1f6fd}.cal button.sel.m-descanso,.cal button.sel.m-reduzido,.cal button.sel.m-manutencao{background:var(--p);color:#fff}
+.chead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.chead button{border:0;background:none;font-size:22px;color:var(--n);cursor:pointer;padding:4px 12px}
+.badge{font-size:12px;font-weight:600;border-radius:8px;padding:2px 9px;white-space:nowrap}.badge.of{background:#e8f5ee;color:var(--ok);border:1px solid #bfe0cd}.badge.es{background:var(--wb);color:var(--w);border:1px dashed #d9a94f}
+.mat{width:100%;border-collapse:collapse}.mat th,.mat td{padding:9px 6px;border-bottom:1px solid #e6edf8;text-align:left;color:var(--n)}.mat th{font-weight:500;color:var(--t);font-size:13px}.mat td.c{text-align:center}.sc{overflow-x:auto}
+.dl{display:flex;flex-direction:column;gap:2px}.dl button{display:flex;gap:10px;align-items:center;border:0;background:none;padding:10px;border-radius:10px;font:inherit;color:var(--n);cursor:pointer;text-align:left;width:100%}.dl button.on{background:var(--l)}.dl button span{margin-left:auto}
+.bn{display:none}.sheet{display:none}
+@media(max-width:760px){.app{margin:0;border-radius:0;min-height:100vh;display:block}.sb{display:none}main{padding:18px 14px 110px}h1{font-size:30px}.hd{flex-direction:column}.sel{white-space:normal}.g2,.g3{grid-template-columns:1fr}
+.bn{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--b);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));justify-content:space-around}
+.bn a,.bn button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font:500 11px Inter,sans-serif;color:var(--t);text-decoration:none;background:none;border:0;padding:6px 2px;border-radius:10px;min-height:48px;cursor:pointer}.bn .on{color:var(--p);background:var(--l)}
+.sheet.open{display:block;position:fixed;inset:0;z-index:30;background:#0e1a4a66}.sheet div{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:14px 14px calc(80px + env(safe-area-inset-bottom,0px));max-height:80vh;overflow:auto}}
+</style></head><body>
+<div class="app"><nav class="sb" id="sb"></nav><main id="main"></main></div>
+<nav class="bn" id="bn"></nav><div class="sheet" id="sheet"><div id="sheetc"></div></div>
+<script>
+const DISC=['Direito Constitucional','Direito Administrativo','Direito Tributário','Direito Civil','Direito Processual Civil','Direito do Trabalho','Direito Processual do Trabalho','Direito Ambiental','Direitos Humanos','Outras','Direito Financeiro e Econômico','Legislação da AGU, Gestão de Conflitos e Governança','Direito Empresarial','Direito Penal e Processual Penal','Direito Internacional Público e Privado','Direito da Seguridade Social','Direito Eleitoral','Noções Gerais de Direito e Formação Humanística'];
+const CON=['Constituição: conceito, características e classificações','Poder Constituinte: espécies e limites','Controle de constitucionalidade: modelos, vícios e efeitos','Direitos e garantias fundamentais','Organização do Estado: federação, repartição de competências','Organização dos Poderes e freios e contrapesos','Defesa do Estado e das instituições democráticas'];
+const MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],SEM=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const FAC={integral:1,reduzido:.5,manutencao:.25,descanso:0},MN={integral:'Integral',reduzido:'Reduzido',manutencao:'Manutenção',descanso:'Descanso'};
+const FASES=[['Fundamentação','Construção da base teórica e primeira cobertura do edital.'],['Consolidação','Revisões, questões e aprofundamento dos temas centrais.'],['Intensificação','Alto volume de questões, revisões periódicas e simulados.'],['Pré-prova','Revisão final, lei seca, competitivos e ajustes de estratégia.']];
+const DK='estudos.v1';
+const IMP={enam:['ENAM 2026.2',{
+0:['Teoria da Constituição, poder constituinte e reforma','Estrutura da Constituição e preâmbulo','Eficácia e aplicabilidade das normas constitucionais','Interpretação constitucional e separação de Poderes','Princípios fundamentais','Teoria geral dos direitos fundamentais','Acesso à justiça, devido processo e prova ilícita','Direitos fundamentais sociais','Organização do Estado e repartição de competências','Poder Legislativo, processo legislativo e TCU','Poder Executivo e Administração Pública (princípios)','Poder Judiciário, CNJ e funções essenciais à Justiça','Defesa do Estado e das instituições democráticas','Direito tributário constitucional, orçamento e finanças públicas','Controle de constitucionalidade'],
+1:['Administração Pública, Constituição e LINDB (Lei 13.655/2018)','Funções públicas e função administrativa','Legalidade, competência vinculada e discricionária','Organização administrativa: órgãos, autarquias e empresas estatais','Ato administrativo','Regulamento administrativo','Processo administrativo (Lei 9.784)','Licitação pública','Contratos administrativos','Poder de polícia','Propriedade: limitações administrativas e desapropriação','Serviço público (Lei 13.460/2017)','Concessão e permissão de serviço público','Atividade econômica pelo Estado (Lei 13.303/2016)','Regulação, agências reguladoras, LGPD e liberdade econômica','Agentes públicos','Bens públicos','Controle da atividade administrativa','Mandado de segurança, ação popular, ACP e improbidade','Responsabilidade civil do Estado','Decadência e prescrição nas relações administrativas'],
+17:['Sociologia do Direito','Psicologia judiciária e métodos autocompositivos','Ética e estatuto jurídico da magistratura','Filosofia do Direito','Teoria Geral do Direito e perspectiva de gênero','Direito estrangeiro, convencionalidade e Agenda 2030','Direito digital','Decisão judicial, análise econômica do direito e compliance','Direito da antidiscriminação'],
+8:['Teoria geral e direitos humanos nas empresas','Sistema global de proteção','Sistema interamericano','Controle de convencionalidade','Direito internacional dos direitos humanos e direito brasileiro','Direitos humanos na Constituição de 1988','Jurisprudência do STF em direitos humanos','Relações internacionais do Brasil e incorporação de tratados','Direitos dos povos originários'],
+4:['Normas fundamentais e fontes','Jurisdição','Competência e cooperação','Ação, pressupostos e litigância de má-fé','Sujeitos do processo e intervenção de terceiros','Atos processuais, prazos e tecnologia','Petição inicial e resposta do réu','Fase instrutória e provas','Decisões judiciais e sentença','Tutela provisória','Coisa julgada e preclusão','Precedentes judiciais','Recursos: teoria geral','Recursos em espécie','Ações autônomas de impugnação','Cumprimento de sentença','Execução de títulos extrajudiciais','Responsabilidade patrimonial e defesa do executado','Procedimentos especiais','Poder Público em juízo','Juizados Especiais','Tutela coletiva e processos estruturais','Custos do processo','Justiça multiportas e autocomposição','Arbitragem e Poder Judiciário'],
+3:['LINDB e constitucionalização do direito civil','Pessoas naturais','Pessoas jurídicas','Bens','Fatos e negócios jurídicos, prescrição e decadência','Obrigações','Contratos: teoria geral','Contratos em espécie','Atos unilaterais e enriquecimento sem causa','Responsabilidade civil','Posse','Propriedade','Condomínio, parcelamento do solo e incorporação','Propriedade fiduciária','Direitos reais sobre coisas próprias e alheias','ECA, Estatuto da Juventude e do Idoso','Direitos da pessoa com deficiência','Marco Civil da Internet e LGPD','Família e sucessões (noções)','Direito do consumidor','Marco legal das garantias (Lei 14.711/23)'],
+12:['Teoria da empresa, empresário e ESG','Títulos de crédito','Teoria geral do direito societário e LC 123','Sociedade limitada e anônima','Operações societárias e sociedades dependentes de autorização','Estabelecimento empresarial','Contratos empresariais','Contratos bancários','Sistema Financeiro Nacional','Recuperação judicial, extrajudicial e falência','Propriedade intelectual e industrial','Relação de consumo no espaço virtual','Lei 14.195/2021'],
+13:['Introdução ao Direito Penal','Constituição Penal','Norma penal','Teoria geral do crime','Tipicidade objetiva','Tipicidade subjetiva','Iter criminis','Antijuridicidade','Culpabilidade','Imputabilidade penal','Concurso de agentes','Penas e concurso de crimes','Efeitos da condenação e confisco alargado','Reabilitação','Medidas de segurança','Ação penal','Extinção da punibilidade','Direito penal econômico','Lei Penal Militar','Tratados e convenções em matéria criminal','Crimes em espécie (Parte Especial e Leis 7.716, 12.288 e 13.869)']}],
+agu:['AGU 2022',{
+0:['1–8 História constitucional, constitucionalismo, normas constitucionais e hermenêutica','9 Poder constituinte','10–17 Controle de constitucionalidade (inclui papel do AGU, ADI, ADC e ADPF)','18–20 Declaração de direitos, direitos políticos e direitos e garantias individuais e coletivos','21–25 Legalidade, isonomia, propriedade, remédios constitucionais e liberdades','26–30 Direitos sociais, saúde, SUS e princípios do trabalho','31–37 Federação, competências, intervenção, Estado Democrático de Direito e freios e contrapesos','38–39 Administração Pública e servidores: princípios constitucionais','40–43 Legislativo e Executivo: processo legislativo, medidas provisórias e crimes de responsabilidade','44–48 Poder Judiciário, ativismo, STF, STJ, Justiça Federal e do Trabalho','49–51 Ministério Público, AGU, PGFN e representação dos estados','52–58 Limitações ao poder de tributar, ordem econômica, meio ambiente, indígenas e interesses difusos'],
+1:['1–15 Conceito, fontes, órgãos, descentralização, autarquias, empresas estatais, consórcios e terceiro setor','16–24 Atos administrativos','25 Licitações, contratos, convênios e contratações sustentáveis','26–27 Poder de polícia e poder regulamentar','28–32 Serviços públicos, concessão, permissão e PPPs','33–39 Bens públicos e domínio público','40–45 Limitações, servidões, requisição e desapropriação','46–51 Controle da Administração, políticas públicas, controle financeiro e TCU','52–53 Responsabilidade patrimonial do Estado','54–61 Agentes públicos, Lei 8.112, improbidade, Lei Anticorrupção, provimento e previdência do servidor','62–63 Procedimento, recursos e prescrição administrativa','64 Acesso à informação e LGPD','65–66 LINDB e Lei 9.784/99'],
+10:['1–10 Finanças públicas, orçamento, LRF, despesa, receita, precatórios, dívida ativa e dívida pública','11–14 Ordem econômica constitucional, liberdade econômica e ordem econômica internacional (Mercosul)','15–17 Sujeitos econômicos, intervenção do Estado e concorrência (Lei 12.529)'],
+2:['1–4 Sistema Tributário, princípios, limitações, espécies e repartição de receitas','5 CTN: competência, normas gerais e norma tributária','6–7 Obrigação tributária e responsabilidade tributária','8 Crédito tributário','9 Garantias e privilégios do crédito tributário','10–11 Administração tributária, dívida ativa e LC 118/2005'],
+11:['1–4 AGU: competências, LC 73/93, Advogado-Geral, consultoria e representação','5–6 Meios consensuais e arbitragem na Administração (Leis 9.469, 13.140 e 9.307)','7 Prerrogativas, deveres e responsabilidade dos membros','8–9 Pareceres, súmulas, orientações normativas, Decreto 9.830 e Lei 13.327','10–11 TAC e transações judiciais e extrajudiciais','12 Advocacia Pública Consultiva','13–14 Governança (Portaria AGU 46/2022) e conflito de interesses (Lei 12.813)'],
+7:['1–3 Princípios, Constituição e competências ambientais','4–5 Poder de polícia, licenciamento, responsabilidade e reparação do dano','6–7 SISNAMA, política nacional do meio ambiente, políticas setoriais e EIA','8 Biodiversidade','9–10 Florestas, APP e unidades de conservação','11 Crimes contra o meio ambiente'],
+3:['1–3 Aplicação, interpretação e LINDB','4 Pessoas naturais e jurídicas','5–7 Bens e bem de família','8–12 Fatos jurídicos, negócio jurídico, ato ilícito, prescrição e decadência','13–17 Posse, propriedade, usucapião, condomínio e direitos reais','18 Obrigações','19 Contratos em geral e revisão judicial','20–30 Contratos em espécie','31–32 Atos unilaterais, enriquecimento sem causa, títulos de crédito e atos ilícitos','33–35 Responsabilidade civil (inclusive consumidor e ambiental)','36–37 Registros públicos e Marco Civil da Internet'],
+4:['1 Teoria geral do processo, sistema multiportas e jurisdição','2 Fazenda Pública em juízo e legislação específica','3–4 Normas fundamentais, competência e cooperação internacional','5–10 Sujeitos do processo, honorários, Ministério Público, advocacia e Defensoria','11–15 Atos processuais, negócios processuais, invalidades e valor da causa','16 Tutela provisória','17–18 Formação do processo, procedimento comum, provas e sentença','19 Procedimentos especiais','20 Coisa julgada','21–23 Liquidação, cumprimento de sentença e execução','24–28 Competência originária, recursos, repercussão geral, precedentes e execução de títulos do TCU','29–30 Processo coletivo e processo estrutural','31–33 Juizado Especial Federal, suspensão de segurança e ações constitucionais','34–37 Ética da advocacia e OAB, LINDB, liberdade econômica e virtualização da Justiça'],
+12:['1–4 Empresário, registro, estabelecimento e sociedades (limitada e anônima)','5–7 Responsabilidade dos sócios, desconsideração e cooperativas','8 Empresas transnacionais e direitos humanos','9 Propriedade intelectual','10 Lei das S.A.','11 Falência e recuperação de empresas; intervenção e liquidação extrajudicial'],
+14:['1–9 Tratados: fontes, produção, internalização e hierarquia; costume','10–17 Sujeitos, imunidades e responsabilidade internacional','18–24 Direito do mar, ambiental, do trabalho, integração, Mercosul, comunitário e conflitos internacionais','25–31 Solução pacífica, segurança coletiva, guerra, serviço diplomático, direito penal e econômico internacional e OMC','32–47 Proteção internacional dos direitos humanos','48–52 Conflito de leis, nacionalidade, naturalização, conexão e reenvio','53–56 Condição jurídica do estrangeiro, saída compulsória e prisão preventiva','57–68 Cooperação jurídica internacional, homologação de sentença estrangeira, recuperação de ativos e sequestro internacional de crianças','69 Competência da Justiça Federal'],
+13:['1–8 Princípios, lei penal, teoria do crime, concurso de pessoas, efeitos da condenação, multa e extinção da punibilidade','9–22 Crimes em espécie e legislação especial','23–26 Princípios do processo penal, inquérito, ação penal, jurisdição e competência','27–31 Assistência, prova, prisões, crimes de responsabilidade de funcionários e habeas corpus','32–35 Busca e apreensão, interceptação, efeitos civis, restituição e cooperação internacional','36 Lei de Abuso de Autoridade'],
+5:['1–4 Fontes, princípios, renúncia, relação de emprego e sujeitos','5–10 Contrato de trabalho, remuneração, alteração, suspensão e extinção','11–12 FGTS e estabilidade','13–18 Jornada, férias, descanso, segurança e higiene, trabalho da mulher e do menor','19 Direito coletivo e greve','20–22 Direito processual do trabalho, Justiça do Trabalho e processo','23 Recursos trabalhistas','24–26 Execução, prerrogativas do Fisco e ação rescisória'],
+15:['1–2 Seguridade social, EC 103/2019 e RGPS','3–5 Salário de contribuição, planos de benefícios e PIS/PASEP','6–10 Previdência privada e fundos de pensão'],
+16:['1–4 Propaganda eleitoral, meios de veiculação e condutas vedadas a agentes públicos','5 Abuso de poder e corrupção eleitoral','6 Jurisprudência dos tribunais superiores']}]};
+function importEds(){
+  S.imp=S.imp||[];let ch=0;
+  for(const k in IMP){if(S.imp.includes(k))continue;const dd=IMP[k][1];
+    for(const d in dd)dd[d].forEach((t,i)=>S.items.push({id:k+d+'_'+i,d:+d,e:k,t:/^\d/.test(t)?t:(i+1)+'. '+t,s:null,r:null,m:null}));
+    S.imp.push(k);ch=1}
+  if(ch&&!S.ed.some(x=>x)&&!Object.keys(S.mx).length){S.ed=['ENAM 2026.2','AGU 2022',''];
+    new Set([...Object.keys(IMP.enam[1]),...Object.keys(IMP.agu[1])]).forEach(d=>{S.mx[d]=[d in IMP.enam[1]?1:0,d in IMP.agu[1]?1:0,0]})}
+  if(ch)save();
+}
+const def=()=>({app:'estudos',cfg:{name:'Breno',h:4,start:'19:00',end:'23:00',rest:[0],concurso:'Procurador',bancas:'FGV · Cebraspe'},modes:{},extra:{},items:CON.map((t,i)=>({id:'i'+i,d:0,t,s:null,r:null,m:null})),tasks:[],com:[],ses:[],qs:[],errs:[],decks:['Direito Constitucional','Direito Administrativo','Direito Tributário','Direito Civil','Direito Processual Civil','Outros'],cards:[],cl:[],meta:null,dates:[],ed:['','',''],mx:{},phase:null,map:{},foco:'',metas:'',rot:{},obs:'',timer:null,nid:1});
+let S=def(),saveOk=true;
+const U={cal:{y:new Date().getFullYear(),m:new Date().getMonth(),d:null},ed:{sel:0,tab:0,e:'enam'},tab:{},cd:{show:0},prop:null,msg:'',bk:'',pend:null,conf:null};
+const Z=n=>String(n).padStart(2,'0');
+const Y=d=>d.getFullYear()+'-'+Z(d.getMonth()+1)+'-'+Z(d.getDate());
+const P=s=>{const[a,b,c]=s.split('-');return new Date(+a,b-1,+c)};
+const add=(s,n)=>{const d=P(s);d.setDate(d.getDate()+n);return Y(d)};
+const today=()=>Y(new Date());
+const tm=s=>{const[a,b]=s.split(':');return+a*60+ +b};
+const hm=m=>Z(Math.floor(m/60))+':'+Z(m%60);
+const fh=m=>m>=60?Math.floor(m/60)+'h'+(m%60?Z(m%60):''):m+' min';
+const fd=s=>{const[a,b,c]=s.split('-');return c+'/'+b+'/'+a};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(){try{const r=localStorage.getItem(DK);if(r)S=Object.assign(def(),JSON.parse(r))}catch(e){saveOk=false}}
+function save(){try{localStorage.setItem(DK,JSON.stringify(S));saveOk=true}catch(e){saveOk=false}}
+/* ===== planejamento ===== */
+const mode=d=>S.modes[d]||(S.cfg.rest.includes(P(d).getDay())?'descanso':'integral');
+const cap=d=>Math.round(S.cfg.h*60*FAC[mode(d)])+(S.extra[d]||0);
+const tasksOn=d=>S.tasks.filter(t=>t.date===d);
+function lay(d,list){
+  let iv=[[tm(S.cfg.start),tm(S.cfg.end)]];
+  S.com.filter(c=>c.date===d).forEach(c=>{const a=tm(c.s),b=tm(c.e);iv=iv.flatMap(([x,y])=>b<=x||a>=y?[[x,y]]:[[x,Math.max(x,a)],[Math.min(y,b),y]].filter(z=>z[1]>z[0]))});
+  iv.sort((a,b)=>a[0]-b[0]);const out=[];let used=0;
+  [...list].sort((a,b)=>(a.k==='rev'?0:1)-(b.k==='rev'?0:1)||a.id-b.id).forEach(t=>{
+    const i=iv.find(z=>z[1]-z[0]>=t.m);
+    if(i){out.push({t,s:i[0],e:i[0]+t.m,ok:1});i[0]+=t.m;used+=t.m}else out.push({t,ok:0})});
+  out.sort((a,b)=>(a.s??9999)-(b.s??9999));return{out,used};
+}
+function fits(t,d){
+  if(cap(d)<=0)return false;
+  if(mode(d)==='manutencao'&&t.k!=='rev')return false;
+  const l=lay(d,[...tasksOn(d).filter(x=>x!==t),t]);
+  return l.out.every(o=>o.ok)&&l.used<=cap(d);
+}
+function place(t,from){
+  for(let i=0;i<365;i++){const d=add(from,i);if(fits(t,d)){t.date=d;S.tasks.push(t);return d}}
+  return null;
+}
+function dayOK(d){const l=lay(d,tasksOn(d));return l.out.every(o=>o.ok)&&l.used<=cap(d)&&(cap(d)>0||!tasksOn(d).some(t=>!t.done))}
+function replan(apply){
+  const f=today(),orig=S.tasks,cl=orig.map(t=>({...t}));S.tasks=cl;
+  const pool=cl.filter(t=>!t.done&&t.date<f);
+  [...new Set(cl.filter(t=>!t.done&&t.date>=f).map(t=>t.date))].sort().forEach(d=>{
+    while(!dayOK(d)){const c=tasksOn(d).filter(x=>!x.done).sort((a,b)=>(a.k==='rev'?0:1)-(b.k==='rev'?0:1)||b.id-a.id).pop();
+      const r=tasksOn(d).filter(x=>!x.done).sort((a,b)=>(a.k==='rev'?1:0)-(b.k==='rev'?1:0)||b.id-a.id)[0];
+      if(!r)break;pool.push(r);r.date='0000-00-00'}});
+  pool.sort((a,b)=>(a.k==='rev'?0:1)-(b.k==='rev'?0:1)||a.id-b.id);
+  const un=[];
+  pool.forEach(t=>{let ok=0;t.date='0000-00-00';for(let i=0;i<180;i++){const d=add(f,i);if(fits(t,d)){t.date=d;ok=1;break}}if(!ok)un.push(t)});
+  const mv=[];cl.forEach((t,i)=>{if(t.date!==orig[i].date&&!un.includes(t))mv.push({id:t.id,title:t.title,from:orig[i].date,to:t.date})});
+  un.forEach(t=>{t.date=orig[cl.indexOf(t)].date});
+  if(apply){S.tasks=cl}else S.tasks=orig;
+  return{mv,un:un.map(t=>t.title)};
+}
+function mkRevs(it,base){[1,7,30].forEach(n=>{const t={id:S.nid++,k:'rev',ty:'D+'+n,it:it.id,title:'Revisão D+'+n+': '+it.t,m:15,due:add(base,n),done:null};if(!place(t,t.due))U.msg='Sem espaço nos próximos 365 dias para a revisão D+'+n+'.'})}
+function stage(id,k){
+  const it=S.items.find(i=>i.id===id);it[k]=it[k]?null:today();
+  if(k==='s'){if(it.s)mkRevs(it,it.s);else S.tasks=S.tasks.filter(t=>!(t.it===id&&t.k==='rev'&&!t.done))}
+}
+function setDone(id,on){
+  const t=S.tasks.find(x=>x.id===id);if(!t)return;
+  S.ses=S.ses.filter(s=>s.tid!==id);
+  if(on){t.done=today();S.ses.push({d:today(),m:t.m,tid:id})}else t.done=null;
+}
+/* ===== backup ===== */
+async function exportBk(){
+  const j=JSON.stringify({app:'estudos',v:1,at:new Date().toISOString(),data:S},null,1),fn='estudos-backup-'+today()+'.json';let ok=0;U.bk=j;
+  try{const d=await claude.use('downloads');if(d){await d.save({filename:fn,data:j});ok=1}}catch(e){}
+  if(!ok){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([j],{type:'application/json'}));a.download=fn;document.body.appendChild(a);a.click();a.remove();ok=1}catch(e){}}
+  U.msg=ok?'Backup gerado. Se o arquivo não baixar, copie o texto abaixo e guarde.':'Copie o texto abaixo e guarde em um arquivo .json.';draw();
+}
+function readBk(txt){
+  try{const o=JSON.parse(txt);if(o.app!=='estudos'||!o.data||!Array.isArray(o.data.tasks)||!Array.isArray(o.data.items))throw 0;U.pend=o;U.msg='';}
+  catch(e){U.pend=null;U.msg='Arquivo inválido: use um backup gerado por esta plataforma.'}draw();
+}
+/* ===== UI ===== */
+const IC={home:'M3 11l9-8 9 8M5 10v10h14V10',xray:'M6 20V10M12 20V4M18 20v-7',cal:'M4 6h16v14H4zM4 10h16M9 3v4M15 3v4',layers:'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',clock:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',doc:'M6 3h9l4 4v14H6zM9 12h6M9 16h6',refresh:'M20 11a8 8 0 00-14-4M4 4v4h4M4 13a8 8 0 0014 4M20 20v-4h-4',target:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 8a4 4 0 100 8 4 4 0 000-8z',cards:'M8 7h11v13H8zM5 17V4h11',scale:'M12 4v16M6 20h12M4 8h16M7 8l-3 7h6zM17 8l-3 7h6z',gear:'M12 9a3 3 0 100 6 3 3 0 000-6zM12 3v3M12 18v3M3 12h3M18 12h3',more:'M5 12h.01M12 12h.01M19 12h.01'};
+const ico=n=>`<svg class="i" viewBox="0 0 24 24"><path d="${IC[n]}"/></svg>`;
+const NAV=[['inicio','Início','home'],['raiox','Raio-X','xray'],['calendario','Calendário','cal'],['ano','O ano','layers'],['rotina','Minha rotina','clock'],['editais','Editais','doc'],['revisoes','Revisões','refresh'],['erros','Caderno de erros','target'],['cards','Cards (Anki)','cards'],['comparativo','Comparativo de editais','scale'],['config','Configurações','gear']];
+const BN=['inicio','calendario','editais','revisoes'];
+const route=()=>{const r=location.hash.slice(1);return NAV.some(n=>n[0]===r)?r:'inicio'};
+const hdr=(t,s)=>`<header class="hd"><div><h1>${t}</h1><p>${s}</p></div><div class="sel">Concurso: ${esc(S.cfg.concurso)}<br>Bancas: ${esc(S.cfg.bancas)}</div></header>`;
+const tabs=(k,l)=>`<div class="tabs">${l.map((x,i)=>`<button class="${(U.tab[k]||0)===i?'on':''}" data-a="tab" data-v="${k}:${i}">${x}</button>`).join('')}</div>`;
+const tk=n=>U.tab[n]||0;
+const empty=t=>`<p class="mut">${t}</p>`;
+function taskRows(d,del){
+  const L=lay(d,tasksOn(d));if(!L.out.length)return empty('Nada planejado para este dia.');
+  return L.out.map(o=>`<div class="row"><input type="checkbox" data-c="done" data-v="${o.t.id}" ${o.t.done?'checked':''} aria-label="Concluir"><span>${o.ok?`<b>${hm(o.s)}–${hm(o.e)}</b> `:'<b style="color:var(--w)">sem horário</b> '}${esc(o.t.title)}</span><small>${o.t.m} min</small>${del?`<button class="bo" data-a="delTask" data-v="${o.t.id}" aria-label="Remover">✕</button>`:''}</div>`).join('');
+}
+function comRows(d){const l=S.com.filter(c=>c.date===d).sort((a,b)=>tm(a.s)-tm(b.s));return l.length?l.map(c=>`<div class="row"><span><b>${c.s}–${c.e}</b> ${esc(c.title)}</span><button class="bo x" data-a="delCom" data-v="${c.id}" aria-label="Remover">✕</button></div>`).join(''):empty('Ainda sem compromissos.')}
+const late=()=>S.tasks.filter(t=>!t.done&&t.date<today());
+const V={};
+V.inicio=()=>{
+  const d=today(),EI=S.items.filter(i=>(i.e||'base')===U.ed.e),it=EI.length,seen=EI.filter(i=>i.s).length,min=S.ses.reduce((a,s)=>a+s.m,0),qt=S.qs.reduce((a,q)=>a+q.t,0),qc=S.qs.reduce((a,q)=>a+q.c,0),h=new Date().getHours(),
+  nx=S.dates.filter(x=>x.d>=d).sort((a,b)=>a.d<b.d?-1:1)[0],lt=late().length;
+  return hdr(`${h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'}, ${esc(S.cfg.name)}.`,'Foco, consistência e método. Um passo por dia.')+
+  (lt?`<div class="al">Você tem ${lt} atividade(s) atrasada(s). <a class="bt" style="text-decoration:none" href="#calendario" data-a="goRe">Replanejar</a></div>`:'')+
+  (nx?`<div class="cd"><b>${esc(nx.l)}</b>: ${fd(nx.d)} · faltam ${Math.round((P(nx.d)-P(d))/864e5)} dias <span class="badge ${nx.st==='oficial'?'of':'es'}">${nx.st==='oficial'?'Oficial':'Estimada'}</span></div>`:'')+
+  `<div class="g3"><div class="cd"><b>Edital visto (${{base:'meu edital',enam:'ENAM',agu:'AGU'}[U.ed.e]})</b><div class="big">${it&&seen?Math.round(seen/it*100)+'%':'Ainda sem dados'}</div><div class="bar"><i style="width:${it?seen/it*100:0}%"></i></div></div>
+  <div class="cd"><b>Horas estudadas</b><div class="big">${min?fh(min):'Ainda sem dados'}</div></div>
+  <div class="cd"><b>% de acertos</b><div class="big">${qt?Math.round(qc/qt*100)+'%':'Ainda sem dados'}</div></div></div>
+  <div class="g2"><div class="cd"><h2>Plano de hoje</h2>${taskRows(d)}</div><div class="cd"><h2>Agenda do dia</h2>${comRows(d)}<p><a href="#calendario">Ver calendário →</a></p></div></div>
+  ${S.timer?`<button class="bt big2" data-a="endTimer">Encerrar sessão (iniciada às ${S.timer.at}) e registrar</button>`:`<button class="bt big2" data-a="startTimer">Iniciar sessão de estudos</button>`}`;
+};
+V.calendario=()=>{
+  const c=U.cal,d=c.d||today(),f=new Date(c.y,c.m,1),n=new Date(c.y,c.m+1,0).getDate(),M=mode(d),L=lay(d,tasksOn(d)),cp=cap(d),pd=P(d),
+  items=S.items.filter(i=>i.s).length?S.items:S.items;
+  let g='';for(let i=0;i<f.getDay();i++)g+='<span></span>';
+  for(let k=1;k<=n;k++){const s=Y(new Date(c.y,c.m,k));g+=`<button data-a="pick" data-v="${s}" class="m-${mode(s)} ${s===d?'sel':''} ${s===today()?'td':''} ${tasksOn(s).length?'dot':''}">${k}</button>`}
+  const pr=U.prop,note=route()==='calendario'&&U.msg?`<div class="al ok" role="status">${esc(U.msg)}</div>`:'';
+  return hdr('Calendário','Organize compromissos, estudos e o ritmo da sua preparação.')+
+  note+`<div class="tabs" role="radiogroup" aria-label="Modo do dia"><span style="align-self:center;color:var(--n)">Modo do dia:</span>${Object.keys(MN).map(k=>`<button class="${M===k?'on':''}" data-a="mode" data-v="${k}">${MN[k]}</button>`).join('')}</div>`+
+  (pr?`<div class="al"><div style="flex:1"><b>Proposta de replanejamento</b><br>${pr.mv.length?pr.mv.map(m=>`${esc(m.title)}: ${fd(m.from)} → <b>${fd(m.to)}</b>`).join('<br>'):'Nada precisa ser movido.'}${pr.un.length?`<br><b>Sem espaço (mantidas):</b> ${pr.un.map(esc).join(', ')}. Autorize horas extras em algum dia ou ajuste a carga.`:''}</div>${pr.mv.length?'<button class="bt" data-a="applyRe">Aplicar</button>':''}<button class="bo" data-a="cancelRe">Fechar</button></div>`:late().length||!dayOK(d)?`<div class="al">Há atividades atrasadas ou que não cabem no dia. <button class="bt" data-a="goRe">Replanejar</button></div>`:'')+
+  `<div class="g2"><div class="cd"><div class="chead"><button data-a="mm" data-v="-1" aria-label="Mês anterior">‹</button><h3>${MES[c.m]} ${c.y}</h3><button data-a="mm" data-v="1" aria-label="Próximo mês">›</button></div>
+  <div class="cal">${SEM.map(s=>`<b>${s.slice(0,3)}</b>`).join('')}${g}</div></div>
+  <div class="cd"><h2>${SEM[pd.getDay()]}, ${pd.getDate()} de ${MES[pd.getMonth()].toLowerCase()}</h2><span class="ch">Modo: ${MN[M]}</span>
+  <h3 style="margin-top:14px">Compromissos</h3>${comRows(d)}
+  <form data-f="com" class="row" style="flex-wrap:wrap"><input name="title" placeholder="Compromisso" required style="flex:1;min-width:120px"><input type="time" name="s" required><input type="time" name="e" required><button class="bo">Adicionar</button></form>
+  <h3 style="margin-top:14px">Estudo do dia</h3><p class="mut" style="margin:2px 0">Uso: ${L.used} de ${cp} min${S.extra[d]?` (inclui +${S.extra[d]} min autorizados)`:''}</p><div class="bar"><i style="width:${cp?Math.min(100,L.used/cp*100):0}%"></i></div>${taskRows(d,1)}
+  <form data-f="task" class="row" style="flex-wrap:wrap"><input name="title" placeholder="Atividade de estudo" required style="flex:1;min-width:120px"><input type="number" name="m" value="30" min="5" max="240" step="5" style="width:80px" aria-label="Minutos"><select name="it" style="max-width:150px"><option value="">Sem item</option>${S.items.map(i=>`<option value="${i.id}">${esc(i.t.slice(0,30))}</option>`).join('')}</select><button class="bt">Planejar</button></form>
+  <div class="row"><button class="bo" data-a="extra">Autorizar +30 min neste dia</button>${S.extra[d]?'<button class="bo" data-a="noExtra">Remover extra</button>':''}</div></div></div>
+  <div class="cd"><h2>Modos de estudo</h2><p class="mut"><b>Integral</b>: volume total (${S.cfg.h}h). <b>Reduzido</b>: metade. <b>Manutenção</b>: ¼, só revisões. <b>Descanso</b>: sem metas. Nada passa do limite sem a sua autorização.</p></div>`;
+};
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+V.editais=()=>{
+  const e=U.ed,EI=S.items.filter(i=>(i.e||'base')===e.e),its=EI.filter(i=>i.d===e.sel);
+  const prog=(l)=>({s:l.filter(i=>i.s).length,r:l.filter(i=>i.r).length,m:l.filter(i=>i.m).length,n:l.length});
+  let body;
+  if(tk('ed')===0){const p=prog(its);body=`<div class="g2" style="grid-template-columns:1fr 2fr"><div class="cd dl"><h2>Disciplinas</h2>${DISC.map((x,i)=>[x,i,EI.filter(t=>t.d===i).length]).filter(a=>e.e==='base'||a[2]).map(a=>`<button class="${e.sel===a[1]?'on':''}" data-a="disc" data-v="${a[1]}">${a[0]}<span>${a[2]}</span></button>`).join('')}</div>
+  <div class="cd"><div class="chead"><h2>${DISC[e.sel]}</h2><span class="ch">${p.n} itens</span></div><div class="bar"><i style="width:${pct(p.s,p.n)}%"></i></div><p class="mut">Estudado: ${p.n?p.s:'—'} · Revisado: ${p.n?p.r:'—'} · Dominado: ${p.n?p.m:'—'}</p>
+  <div class="sc"><table class="mat"><tr><th>Item do edital</th><th class="c">Estudado</th><th class="c">Revisado</th><th class="c">Dominado</th><th></th></tr>${its.map(i=>`<tr><td>${esc(i.t)}</td>${['s','r','m'].map(k=>`<td class="c"><input type="checkbox" data-c="stage" data-v="${i.id}:${k}" ${i[k]?'checked':''} title="${i[k]?fd(i[k]):''}" aria-label="${k}"></td>`).join('')}<td><button class="bo" data-a="delItem" data-v="${i.id}" aria-label="Remover">✕</button></td></tr>`).join('')}</table></div>
+  ${its.length?'':empty('Ainda sem itens nesta disciplina. Adicione os itens do seu edital.')}
+  <form data-f="item" class="row"><input name="t" placeholder="Novo item do edital" required style="flex:1"><button class="bt">Adicionar</button></form></div></div>
+  <div class="info"><b>Como usar</b><br>Marque Estudado na primeira cobertura: as revisões D+1, D+7 e D+30 entram automaticamente no calendário.</div>`}
+  else if(tk('ed')===1)body=`<div class="cd">${DISC.map((x,i)=>{const p=prog(EI.filter(t=>t.d===i));if(!p.n&&e.e!=='base')return '';return `<div class="row"><span style="width:220px">${x}</span><div class="bar" style="flex:1"><i style="width:${pct(p.s,p.n)}%"></i></div><small>${p.n?pct(p.s,p.n)+'% ('+p.s+'/'+p.n+')':'sem itens'}</small></div>`}).join('')}</div>`;
+  else{const p=prog(EI);body=`<div class="g3"><div class="cd"><b>Estudado</b><div class="big">${p.n?pct(p.s,p.n)+'%':'—'}</div></div><div class="cd"><b>Revisado</b><div class="big">${p.n?pct(p.r,p.n)+'%':'—'}</div></div><div class="cd"><b>Dominado</b><div class="big">${p.n?pct(p.m,p.n)+'%':'—'}</div></div></div>`}
+  return hdr('Editais','Controle o conteúdo programático e acompanhe seu progresso por assunto.')+`<div class="tabs">${[['enam','ENAM 2026.2'],['agu','AGU 2022'],['base','Meu edital']].map(x=>`<button class="${e.e===x[0]?'on':''}" data-a="edsel" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>`+tabs('ed',['Conteúdo do edital','Progresso por matéria','Visão geral'])+body;
+};
+V.revisoes=()=>{
+  const d=today(),R=S.tasks.filter(t=>t.k==='rev'),pen=R.filter(t=>!t.done).sort((a,b)=>a.date<b.date?-1:1),dn=R.filter(t=>t.done),T=tk('rv');
+  const cnt=ty=>pen.filter(t=>t.ty===ty&&t.date<=d).length;
+  const rows=l=>l.length?l.map(t=>`<div class="row"><input type="checkbox" data-c="done" data-v="${t.id}" ${t.done?'checked':''}><span class="ch">${t.ty}</span><span>${esc(t.title.replace(/^Revisão D\+\d+: /,''))}<br><small class="mut" style="margin:0">${t.done?'feita em '+fd(t.done):(t.date<d?'atrasada · ':'')+fd(t.date)}</small></span></div>`).join(''):empty(T===0?'Ainda sem revisões programadas.':'Nada por aqui ainda.');
+  return hdr('Revisões','Consolide o conteúdo com revisões periódicas e retenção de longo prazo.')+
+  `<div class="g3">${[['D+1','Revisão do dia seguinte'],['D+7','Revisão de uma semana'],['D+30','Revisão de um mês']].map(x=>`<div class="cd"><h3>${x[0]}</h3><span class="mut">${x[1]}</span><div class="big">${pen.length||dn.length?cnt(x[0])+' para hoje':'Ainda sem dados'}</div></div>`).join('')}</div>
+  <div class="g2"><div class="cd">${tabs('rv',['Pendentes','Concluídas','Histórico'])}<h2>Fila de revisões</h2>${rows(T===0?pen:T===1?dn:[...dn,...pen].sort((a,b)=>a.date<b.date?-1:1))}</div>
+  <div><div class="cd"><h2>Agendar revisão</h2><p class="mut">Selecione um conteúdo estudado para programar as revisões a partir de hoje.</p><form data-f="agRev"><select name="it" required style="width:100%"><option value="">Selecionar conteúdo do edital</option>${S.items.filter(i=>i.s&&!S.tasks.some(t=>t.it===i.id&&t.k==='rev')).map(i=>`<option value="${i.id}">${esc(i.t)}</option>`).join('')}</select><button class="bt" style="margin-top:8px">Agendar</button></form></div>
+  <div class="cd"><h2>Como funcionam</h2><p><span class="ch">D+1</span> rápida, para consolidar.</p><p><span class="ch">D+7</span> intermediária, com questões.</p><p><span class="ch">D+30</span> longo prazo, focada na retenção.</p></div></div></div>
+  <div class="info"><b>Dica de uso</b><br>As revisões nascem dos conteúdos que você marca como “Estudado” no edital. Reviões em dias sem espaço vão para o próximo dia livre.</div>`.replace('Reviões','Revisões');
+};
+V.raiox=()=>{
+  const by=DISC.map((x,i)=>{const q=S.qs.filter(z=>z.disc===i);return{x,t:q.reduce((a,z)=>a+z.t,0),c:q.reduce((a,z)=>a+z.c,0)}}),has=by.filter(b=>b.t);
+  const w=has.length?has.reduce((a,b)=>b.c/b.t<a.c/a.t?b:a):null,pn=S.tasks.filter(t=>t.k==='rev'&&!t.done&&t.date<=today()).length,tot=has.reduce((a,b)=>a+b.t,0),tc=has.reduce((a,b)=>a+b.c,0);
+  const todo=[];if(S.meta==null)todo.push('Definir a meta de nota');if(!S.qs.length)todo.push('Registrar questões ou simulados para gerar dados');if(pn)todo.push(`Fazer ${pn} revisão(ões) pendente(s)`);if(w&&S.meta!=null&&w.c/w.t*100<S.meta)todo.push(`Reforçar ${w.x} (${pct(w.c,w.t)}% de acertos, abaixo da meta)`);
+  return hdr('Raio-X','Diagnóstico do seu desempenho e próximos passos.')+
+  `<div class="g2"><div class="cd"><h2>Desempenho por matéria</h2><table class="mat"><tr><th>Matéria</th><th></th><th>% de acertos</th></tr>${by.map(b=>`<tr><td>${b.x}</td><td style="width:90px"><div class="bar"><i style="width:${pct(b.c,b.t)}%"></i></div></td><td>${b.t?pct(b.c,b.t)+'% ('+b.c+'/'+b.t+')':'Ainda sem dados'}</td></tr>`).join('')}</table></div>
+  <div><div class="cd"><h2>Meta de nota</h2><form data-f="meta" class="row"><input type="number" name="v" min="0" max="100" value="${S.meta??''}" placeholder="Ainda sem meta definida" style="flex:1"><button class="bo">Salvar meta (%)</button></form></div>
+  <div class="cd"><h2>O que fazer agora</h2>${todo.length?todo.map(t=>`<div class="row">▢ ${esc(t)}</div>`).join(''):empty('Tudo em dia com os dados registrados.')}</div></div></div>
+  <div class="info"><h2>Diagnóstico geral</h2>${tot?`Você registrou ${tot} questões, com ${pct(tc,tot)}% de acertos.${w?` Menor desempenho: ${w.x} (${pct(w.c,w.t)}%).`:''}${S.meta!=null?` Meta: ${S.meta}%.`:''}`:'Ainda sem dados para um diagnóstico. Registre questões e simulados abaixo para acompanhar sua evolução.'}</div>
+  <div class="cd"><h2>Registrar questões</h2><form data-f="qs" class="row" style="flex-wrap:wrap"><select name="disc">${DISC.map((x,i)=>`<option value="${i}">${x}</option>`).join('')}</select><input type="number" name="t" min="1" placeholder="Questões feitas" required style="width:140px"><input type="number" name="c" min="0" placeholder="Acertos" required style="width:100px"><button class="bt">Registrar</button></form>${U.msg&&route()==='raiox'?`<p style="color:var(--w)">${U.msg}</p>`:''}</div>`;
+};
+V.erros=()=>{
+  const E=S.errs,T=tk('er'),nc=E.filter(e=>e.card).length;
+  const ls=E.length?E.map(e=>`<div class="row" style="align-items:flex-start;flex-wrap:wrap"><span style="flex:1;min-width:180px"><b>${esc(e.ass)}</b><br><small class="mut" style="margin:0">${DISC[e.disc]} · ${esc(e.banca)} · ${e.nat} · ${fd(e.d)}${e.fix?' · corrigido':''}</small><br>${esc(e.obs)}</span><button class="bo" data-a="fixErr" data-v="${e.id}">${e.fix?'Reabrir':'Corrigir'}</button>${e.card?'':`<button class="bo" data-a="errCard" data-v="${e.id}">Criar card</button>`}<button class="bo" data-a="delErr" data-v="${e.id}" aria-label="Remover">✕</button></div>`).join(''):`<div style="text-align:center;padding:30px 0"><b>Ainda sem erros registrados.</b><br>Registre questões erradas para acompanhar seus padrões de erro.</div>`;
+  const an=DISC.map((x,i)=>[x,E.filter(e=>e.disc===i)]).filter(a=>a[1].length).map(a=>`<div class="row"><span>${a[0]}</span><small>${a[1].length} erro(s) · ${['Conhecimento','Interpretação','Estratégia'].map(n=>a[1].filter(e=>e.nat===n).length+' '+n.slice(0,4)+'.').join(' · ')}</small></div>`).join('');
+  const rc={};E.forEach(e=>{const k=e.ass.trim().toLowerCase();(rc[k]=rc[k]||{n:0,t:e.ass}).n++});const rl=Object.values(rc).filter(r=>r.n>1).sort((a,b)=>b.n-a.n);
+  return hdr('Caderno de erros','Registre, analise e corrija suas falhas para não repeti-las na prova.')+
+  `<div class="g3"><div class="cd"><b>Erros registrados</b><div class="big">${E.length||'Ainda sem dados'}</div></div><div class="cd"><b>Erros corrigidos</b><div class="big">${E.length?E.filter(e=>e.fix).length:'Ainda sem dados'}</div></div><div class="cd"><b>Taxa de reaproveitamento</b><div class="big">${E.length?pct(nc,E.length)+'%':'Ainda sem dados'}</div><small class="mut">erros que viraram card</small></div></div>
+  <div class="g2"><div class="cd">${tabs('er',['Meus erros','Análise por matéria','Recorrências'])}${T===0?'<h2>Lista de erros</h2>'+ls:T===1?(an||empty('Sem dados.')):(rl.length?rl.map(r=>`<div class="row"><span>${esc(r.t)}</span><small>${r.n}×</small></div>`).join(''):empty('Nenhum assunto se repetiu ainda.'))}</div>
+  <div class="cd"><h2>Registrar novo erro</h2><form data-f="err"><label class="f">Matéria</label><select name="disc">${DISC.map((x,i)=>`<option value="${i}">${x}</option>`).join('')}</select><label class="f">Banca</label><select name="banca"><option>FGV</option><option>Cebraspe</option><option>Outra</option></select><label class="f">Assunto (item do edital)</label><input name="ass" required placeholder="Ex.: Controle de constitucionalidade"><label class="f">Natureza do erro</label><div class="row" style="flex-wrap:wrap">${['Conhecimento','Interpretação','Estratégia'].map((n,i)=>`<label><input type="radio" name="nat" value="${n}" ${i?'':'checked'}> ${n}</label>`).join('')}</div><label class="f">Observações e correção</label><textarea name="obs" placeholder="Anote o porquê do erro, a resposta correta e o que revisar."></textarea><button class="bt" style="margin-top:10px">Salvar erro</button></form></div></div>`;
+};
+V.cards=()=>{
+  const d=today(),due=S.cards.filter(c=>c.due<=d),T=tk('cd'),c=due[0],ok=S.cl.filter(x=>x.ok).length;let r;
+  if(T===0)r=c?`<div style="text-align:center;padding:10px"><p class="mut">${esc(c.dk)} · ${due.length} para revisar</p><h2>${esc(c.f)}</h2>${U.cd.show?`<p style="font-size:17px">${esc(c.b)}</p><button class="bo" data-a="grade" data-v="0">Errei</button> <button class="bt" data-a="grade" data-v="1">Acertei</button>`:'<button class="bt" data-a="show">Mostrar resposta</button>'}</div>`:`<div style="text-align:center;padding:30px 0"><h2>Ainda sem cards para revisar.</h2>Crie seus cartões para começar a revisar.</div>`;
+  else if(T===1)r=`<form data-f="card"><label class="f">Baralho</label><select name="dk">${S.decks.map(x=>`<option>${esc(x)}</option>`).join('')}</select><label class="f">Frente</label><input name="f" required><label class="f">Verso</label><textarea name="b" required></textarea><button class="bt" style="margin-top:10px">Criar card</button></form>`;
+  else r=`<p>Total de cards: <b>${S.cards.length}</b><br>Revisões feitas: <b>${S.cl.length||'Ainda sem dados'}</b><br>Taxa de acertos: <b>${S.cl.length?pct(ok,S.cl.length)+'%':'Ainda sem dados'}</b></p>`;
+  return hdr('Cards (Anki)','Crie, organize e revise seus cartões de memorização.')+
+  `<div class="g3"><div class="cd"><b>Cards no baralho</b><div class="big">${S.cards.length||'Ainda sem dados'}</div></div><div class="cd"><b>Revisões de hoje</b><div class="big">${S.cards.length?due.length:'Ainda sem dados'}</div></div><div class="cd"><b>Taxa de acertos</b><div class="big">${S.cl.length?pct(ok,S.cl.length)+'%':'Ainda sem dados'}</div></div></div>
+  <div class="g2" style="grid-template-columns:1fr 1.2fr"><div class="cd"><h2>Meus baralhos</h2>${S.decks.map(x=>`<div class="row">${esc(x)}<small>${S.cards.filter(c=>c.dk===x).length} cards</small></div>`).join('')}<form data-f="deck" class="row"><input name="n" placeholder="Novo baralho" required style="flex:1"><button class="bo">Criar</button></form></div>
+  <div class="cd">${tabs('cd',['Revisar','Criar card','Estatísticas'])}${r}</div></div>
+  <div class="info"><b>Dica de uso</b><br>Use cards para fixar conceitos, artigos de lei, súmulas, teses e prazos. Cards dos erros do caderno chegam por lá.</div>`;
+};
+V.ano=()=>{
+  const dts=[...S.dates].sort((a,b)=>a.d<b.d?-1:1);
+  return hdr('O ano','Planejamento anual da sua preparação, com fases, foco e prioridades.')+
+  `<div class="cd"><h2>Fases do estudo</h2><div class="g3" style="grid-template-columns:repeat(4,1fr);${innerWidth<761?'grid-template-columns:1fr':''}">${FASES.map((f,i)=>`<button class="${S.phase===i?'bt':'bo'}" style="text-align:left;padding:12px" data-a="phase" data-v="${i}"><b>${f[0]}</b><br><small style="font-weight:400">${f[1]}</small></button>`).join('')}</div></div>
+  <div class="g2"><div class="cd"><h2>Mapa do ano</h2><div class="g3" style="grid-template-columns:repeat(${innerWidth<761?2:4},1fr)">${MES.map((m,i)=>`<div class="cd" style="padding:10px;margin:0"><b>${m.slice(0,3)}</b><select data-c="map" data-v="${i}" style="width:100%;margin-top:6px"><option value="">—</option>${FASES.map((f,k)=>`<option value="${k}" ${S.map[i]==k&&S.map[i]!==undefined&&S.map[i]!==''?'selected':''}>${f[0]}</option>`).join('')}</select></div>`).join('')}</div></div>
+  <div class="cd"><h2>Resumo do planejamento</h2><div class="row">Fase atual<small>${S.phase!=null?FASES[S.phase][0]:'Ainda não definida'}</small></div><form data-f="plan"><label class="f">Foco do período</label><input name="foco" value="${esc(S.foco)}"><label class="f">Principais metas</label><textarea name="metas">${esc(S.metas)}</textarea><button class="bo" style="margin-top:8px">Salvar</button></form></div></div>
+  <div class="cd"><h2>Datas importantes</h2><p class="mut">Datas <b>estimadas</b> são suposições suas. Só marque como <b>oficial</b> quando houver confirmação em edital ou comunicado, e registre a fonte.</p>
+  ${dts.length?dts.map(x=>`<div class="row" style="flex-wrap:wrap"><span><b>${esc(x.l)}</b> · ${fd(x.d)}</span><span class="badge ${x.st==='oficial'?'of':'es'}">${x.st==='oficial'?'Oficial · '+esc(x.src):'Estimada'}</span><span class="x"></span>${x.st==='oficial'?'':(U.conf===x.id?`<form data-f="conf" data-id="${x.id}" class="row"><input name="src" required placeholder="Fonte (ex.: edital, art. 5)"><button class="bt">Confirmar</button></form>`:`<button class="bo" data-a="conf" data-v="${x.id}">Confirmar como oficial</button>`)}<button class="bo" data-a="delDate" data-v="${x.id}" aria-label="Remover">✕</button></div>`).join(''):empty('Ainda sem datas cadastradas.')}
+  <form data-f="date" class="row" style="flex-wrap:wrap"><input name="l" placeholder="Ex.: Prova objetiva" required style="flex:1;min-width:140px"><input type="date" name="d" required><select name="st"><option value="estimada">Estimada</option><option value="oficial">Oficial</option></select><input name="src" placeholder="Fonte (se oficial)"><button class="bt">Adicionar</button></form>${U.msg&&route()==='ano'?`<p style="color:var(--w)">${U.msg}</p>`:''}</div>`;
+};
+V.rotina=()=>{
+  const B=[['Dia útil','Rotina com trabalho e '+S.cfg.h+' horas de estudo.',['Acordar','Trabalho','Estudo','Demais atividades']],['Sábado','Rotina de reforço e aprofundamento.',['Estudo','Revisões','Questões / simulados','Tempo livre']],['Domingo','Revisão, ajustes e descanso.',['Revisões','Planejamento da semana','Leitura / lei seca','Descanso']]];
+  return hdr('Minha rotina','Organize seus horários, defina sua rotina de estudos e padronize seu método.')+
+  `<div class="g3">${B.map((b,i)=>`<div class="cd"><h2>${b[0]}</h2><p class="mut">${b[1]}</p>${b[2].map((x,k)=>`<div class="row"><input type="time" data-c="rot" data-v="${i}${k}" value="${S.rot[''+i+k]||''}" aria-label="${x}"><span>${x}</span></div>`).join('')}</div>`).join('')}</div>
+  <div class="cd"><h2>Passo a passo da sessão da noite</h2><div class="row" style="flex-wrap:wrap;gap:20px"><span><span class="ch">1</span> Revisão breve (D+1 e pendências)</span><span><span class="ch">2</span> Conteúdo novo ou aprofundamento</span><span><span class="ch">3</span> Questões (fixação)</span><span><span class="ch">4</span> Registro (erros, dúvidas)</span></div></div>
+  <div class="info"><h2>Observações da rotina</h2><form data-f="obs"><textarea name="o" placeholder="Registre ajustes e o que funciona melhor para manter a consistência.">${esc(S.obs)}</textarea><button class="bo" style="margin-top:8px">Salvar observações</button></form></div>`;
+};
+V.comparativo=()=>{
+  const act=[0,1,2].filter(i=>S.ed[i].trim()),n=act.length,pres=DISC.map((x,i)=>act.filter(k=>(S.mx[i]||[])[k]).length),
+  com=n>1?DISC.filter((x,i)=>pres[i]===n):[],exc=n>1?DISC.filter((x,i)=>pres[i]===1):[],un=pres.filter(p=>p>0).length,reu=pres.filter(p=>p>1).length;
+  return hdr('Comparativo de editais','Compare concursos de Procuradoria, identifique convergências e otimize seu estudo.')+
+  `<div class="cd"><h3>Nomeie até 3 editais</h3><form data-f="ed" class="row" style="flex-wrap:wrap">${[0,1,2].map(i=>`<input name="e${i}" value="${esc(S.ed[i])}" placeholder="Edital ${i+1}" style="flex:1;min-width:120px">`).join('')}<button class="bt">Comparar</button></form></div>
+  <div class="g3"><div class="cd"><b>Conteúdo comum</b><div class="big">${n>1?com.length:'Ainda sem dados'}</div><small class="mut">presente em todos</small></div><div class="cd"><b>Conteúdo exclusivo</b><div class="big">${n>1?exc.length:'Ainda sem dados'}</div><small class="mut">em apenas um edital</small></div><div class="cd"><b>Aproveitamento</b><div class="big">${n>1&&un?pct(reu,un)+'%':'Ainda sem dados'}</div><small class="mut">matérias em 2+ editais</small></div></div>
+  <div class="g2"><div class="cd"><h2>Comparativo por matéria</h2><div class="sc"><table class="mat"><tr><th>Matéria</th>${[0,1,2].map(i=>`<th class="c">${esc(S.ed[i]||'Edital '+(i+1))}</th>`).join('')}</tr>${DISC.map((x,i)=>`<tr><td>${x}</td>${[0,1,2].map(k=>`<td class="c"><input type="checkbox" data-c="mx" data-v="${i}:${k}" ${(S.mx[i]||[])[k]?'checked':''} aria-label="${x} edital ${k+1}"></td>`).join('')}</tr>`).join('')}</table></div></div>
+  <div class="cd"><h2>O que fazer agora</h2>${n>1&&com.length?`<p>Comece pelo que vale para todos: <b>${com.map(esc).join(', ')}</b>.</p>`:''}${n>1&&exc.length?`<p>Deixe para depois o exclusivo: ${exc.map(esc).join(', ')}.</p>`:''}${n<2?empty('Nomeie ao menos 2 editais e marque as matérias de cada um.'):''}</div></div>`;
+};
+V.config=()=>{
+  const c=S.cfg,p=U.pend;
+  return hdr('Configurações','Ajuste sua carga, seus dias de descanso e gerencie cópias de segurança.')+
+  `<div class="cd"><h2>Seus dados</h2><form data-f="cfg"><label class="f">Nome</label><input name="name" value="${esc(c.name)}"><label class="f">Concurso</label><input name="concurso" value="${esc(c.concurso)}"><label class="f">Bancas</label><input name="bancas" value="${esc(c.bancas)}"><label class="f">Horas de estudo por dia (carga integral)</label><input type="number" name="h" min="0.5" max="12" step="0.5" value="${c.h}"><label class="f">Janela de estudo (início e fim)</label><div class="row"><input type="time" name="start" value="${c.start}"><input type="time" name="end" value="${c.end}"></div><label class="f">Dias de descanso</label><div class="row" style="flex-wrap:wrap">${SEM.map((s,i)=>`<label><input type="checkbox" name="rest" value="${i}" ${c.rest.includes(i)?'checked':''}> ${s.slice(0,3)}</label>`).join('')}</div><button class="bt" style="margin-top:10px">Salvar</button></form></div>
+  <div class="cd"><h2>Cópia de segurança</h2>${saveOk?'<p class="mut">Seus dados ficam salvos automaticamente neste navegador. Baixe uma cópia com frequência.</p>':'<div class="al">Este navegador não permite salvar automaticamente. Baixe backups sempre.</div>'}${U.msg&&route()==='config'?`<div class="al ok">${esc(U.msg)}</div>`:''}
+  <div class="row" style="flex-wrap:wrap"><button class="bt" data-a="export">Baixar backup</button><label class="bo" style="padding:10px 16px;border-radius:10px;cursor:pointer">Restaurar de arquivo<input type="file" accept=".json,application/json" data-c="file" style="display:none"></label></div>
+  ${U.bk?`<label class="f">Texto do backup (copie se o download não funcionar)</label><textarea readonly id="bkt">${esc(U.bk)}</textarea>`:''}
+  <label class="f">Ou cole um backup aqui</label><textarea id="bkp" placeholder="Cole o conteúdo do arquivo .json"></textarea><button class="bo" data-a="readPaste" style="margin-top:8px">Verificar texto colado</button>
+  ${p?`<div class="al" style="margin-top:12px"><div style="flex:1">Backup de ${fd(p.at.slice(0,10))}: ${p.data.items.length} itens, ${p.data.tasks.length} atividades, ${(p.data.errs||[]).length} erros, ${(p.data.cards||[]).length} cards. <b>Isso substitui os dados atuais.</b></div><button class="bt" data-a="doRestore">Restaurar</button><button class="bo" data-a="noRestore">Cancelar</button></div>`:''}</div>
+  <div class="cd"><h2>Apagar tudo</h2><button class="bo" data-a="wipe">Apagar todos os dados</button> ${U.wipe?'<button class="bt" data-a="wipe2">Confirmo, apagar</button>':''}</div>`;
+};
+function draw(){
+  const r=route();document.getElementById('main').innerHTML=V[r]();
+  document.getElementById('sb').innerHTML=`<div class="logo">Estudos<small>CONCURSO · ${esc(S.cfg.concurso.toUpperCase())}</small></div>`+NAV.map(n=>`<a href="#${n[0]}" class="${n[0]===r?'on':''}">${ico(n[2])}${n[1]}</a>`).join('');
+  document.getElementById('bn').innerHTML=BN.map(k=>{const n=NAV.find(x=>x[0]===k);return`<a href="#${k}" class="${k===r?'on':''}">${ico(n[2])}${n[1].split(' ')[0]}</a>`}).join('')+`<button data-a="more" class="${BN.includes(r)?'':'on'}" aria-label="Mais opções">${ico('more')}Mais</button>`;
+  document.getElementById('sheetc').innerHTML=NAV.filter(n=>!BN.includes(n[0])).map(n=>`<a href="#${n[0]}" class="${n[0]===r?'on':''}">${ico(n[2])}${n[1]}</a>`).join('');
+  document.getElementById('sheet').classList.remove('open');save();
+}
+const A={
+  tab:v=>{const[k,i]=v.split(':');U.tab[k]=+i;draw()},
+  more:()=>document.getElementById('sheet').classList.add('open'),
+  pick:v=>{U.cal.d=v;draw()},
+  mm:v=>{const c=U.cal;c.m+=+v;if(c.m<0){c.m=11;c.y--}if(c.m>11){c.m=0;c.y++}draw()},
+  mode:v=>{S.modes[U.cal.d||today()]=v;U.msg='';draw()},
+  extra:()=>{const d=U.cal.d||today();S.extra[d]=(S.extra[d]||0)+30;draw()},
+  noExtra:()=>{delete S.extra[U.cal.d||today()];draw()},
+  delTask:v=>{S.tasks=S.tasks.filter(t=>t.id!==+v);S.ses=S.ses.filter(s=>s.tid!==+v);draw()},
+  delCom:v=>{S.com=S.com.filter(c=>c.id!==+v);draw()},
+  goRe:()=>{U.prop=replan(false);if(location.hash!=='#calendario')location.hash='calendario';else draw()},
+  applyRe:()=>{replan(true);U.prop=null;draw()},cancelRe:()=>{U.prop=null;draw()},
+  disc:v=>{U.ed.sel=+v;draw()},edsel:v=>{U.ed.e=v;const f=S.items.find(i=>(i.e||'base')===v);U.ed.sel=f?f.d:0;draw()},delItem:v=>{S.items=S.items.filter(i=>i.id!==v);S.tasks=S.tasks.filter(t=>t.it!==v||t.done);draw()},
+  startTimer:()=>{const n=new Date();S.timer={t:+n,at:Z(n.getHours())+':'+Z(n.getMinutes())};draw()},
+  endTimer:()=>{const m=Math.max(1,Math.round((Date.now()-S.timer.t)/6e4));S.ses.push({d:today(),m});S.timer=null;draw()},
+  fixErr:v=>{const e=S.errs.find(x=>x.id===+v);e.fix=!e.fix;draw()},delErr:v=>{S.errs=S.errs.filter(x=>x.id!==+v);draw()},
+  errCard:v=>{const e=S.errs.find(x=>x.id===+v);S.cards.push({id:S.nid++,dk:S.decks.includes(DISC[e.disc])?DISC[e.disc]:'Outros',f:e.ass,b:e.obs||'(sem correção anotada)',due:today(),iv:0});e.card=1;draw()},
+  show:()=>{U.cd.show=1;draw()},
+  grade:v=>{const d=today(),c=S.cards.filter(x=>x.due<=d)[0];S.cl.push({d,ok:+v});c.iv=+v?Math.max(1,Math.round(c.iv*2.2)):1;c.due=add(d,c.iv);U.cd.show=0;draw()},
+  phase:v=>{S.phase=+v;draw()},conf:v=>{U.conf=+v;draw()},delDate:v=>{S.dates=S.dates.filter(x=>x.id!==+v);draw()},
+  export:exportBk,readPaste:()=>readBk(document.getElementById('bkp').value),noRestore:()=>{U.pend=null;draw()},
+  doRestore:()=>{S=Object.assign(def(),U.pend.data);U.pend=null;U.bk='';U.msg='Backup restaurado com sucesso.';draw()},
+  wipe:()=>{U.wipe=1;draw()},wipe2:()=>{S=def();U.wipe=0;U.msg='Dados apagados.';draw()}
+};
+const C={
+  done:v=>setDone(+v,event.target.checked),
+  stage:v=>{const[i,k]=v.split(':');stage(i,k)},
+  map:(v,el)=>{S.map[v]=el.value},rot:(v,el)=>{S.rot[v]=el.value},
+  mx:v=>{const[i,k]=v.split(':');S.mx[i]=S.mx[i]||[0,0,0];S.mx[i][k]=S.mx[i][k]?0:1},
+  mode:()=>{},file:(v,el)=>{const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>readBk(r.result);r.readAsText(f)}
+};
+const F={
+  com:(f)=>{const d=U.cal.d||today(),s=f.get('s'),e=f.get('e');U.msg='';
+    if(tm(e)<=tm(s)){U.msg='O fim precisa ser depois do início.';return}
+    if(S.com.some(c=>c.date===d&&tm(s)<tm(c.e)&&tm(e)>tm(c.s))){U.msg='Esse horário se sobrepõe a outro compromisso. Escolha outro horário.';return}
+    S.com.push({id:S.nid++,date:d,s,e,title:f.get('title')});
+    if(!dayOK(d))U.prop=replan(false)},
+  task:(f)=>{const d=U.cal.d||today(),it=S.items.find(i=>i.id===f.get('it')),t={id:S.nid++,k:'est',it:it?it.id:null,title:f.get('title'),m:Math.max(5,+f.get('m')),done:null};
+    const to=place(t,d<today()?today():d);U.msg=(to?(to===d?'Planejado para '+fd(to)+'.':'O dia escolhido não tinha espaço livre dentro do limite. Planejado para '+fd(to)+'.'):'Sem espaço nos próximos 365 dias. Autorize horas extras ou ajuste a carga.')},
+  item:f=>S.items.push({id:'i'+S.nid++,d:U.ed.sel,e:U.ed.e==='base'?undefined:U.ed.e,t:f.get('t'),s:null,r:null,m:null}),
+  agRev:f=>{const it=S.items.find(i=>i.id===f.get('it'));if(it)mkRevs(it,today())},
+  meta:f=>{S.meta=f.get('v')===''?null:+f.get('v')},
+  qs:f=>{const t=+f.get('t'),c=+f.get('c');U.msg='';if(c>t){U.msg='Acertos não podem passar do total de questões.';return}S.qs.push({d:today(),disc:+f.get('disc'),t,c})},
+  err:f=>S.errs.push({id:S.nid++,d:today(),disc:+f.get('disc'),banca:f.get('banca'),ass:f.get('ass'),nat:f.get('nat'),obs:f.get('obs'),fix:false,card:0}),
+  card:f=>S.cards.push({id:S.nid++,dk:f.get('dk'),f:f.get('f'),b:f.get('b'),due:today(),iv:0}),
+  deck:f=>{const n=f.get('n').trim();if(!S.decks.includes(n))S.decks.push(n)},
+  plan:f=>{S.foco=f.get('foco');S.metas=f.get('metas')},
+  date:f=>{U.msg='';if(f.get('st')==='oficial'&&!f.get('src').trim()){U.msg='Para marcar como oficial, informe a fonte da confirmação.';return}S.dates.push({id:S.nid++,l:f.get('l'),d:f.get('d'),st:f.get('st'),src:f.get('src').trim()})},
+  conf:(f,el)=>{const x=S.dates.find(d=>d.id===+el.dataset.id);x.st='oficial';x.src=f.get('src').trim();U.conf=null},
+  obs:f=>{S.obs=f.get('o')},ed:f=>{S.ed=[0,1,2].map(i=>f.get('e'+i).trim())},
+  cfg:f=>{const c=S.cfg;c.name=f.get('name');c.concurso=f.get('concurso');c.bancas=f.get('bancas');c.h=+f.get('h')||4;c.start=f.get('start');c.end=f.get('end');c.rest=f.getAll('rest').map(Number);U.msg='Configurações salvas.';if(tm(c.end)<=tm(c.start)){c.start='19:00';c.end='23:00';U.msg='A janela era inválida; voltou para 19:00–23:00.'}}
+};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&A[t.dataset.a])A[t.dataset.a](t.dataset.v,t);else if(e.target.id==='sheet')e.target.classList.remove('open')});
+document.addEventListener('change',e=>{const t=e.target.closest('[data-c]');if(!t||!C[t.dataset.c])return;C[t.dataset.c](t.dataset.v,t);if(t.dataset.c!=='file')draw()});
+document.addEventListener('submit',e=>{const f=e.target.closest('form[data-f]');if(!f)return;e.preventDefault();F[f.dataset.f](new FormData(f),f);draw()});
+window.addEventListener('hashchange',()=>{U.msg='';draw();scrollTo(0,0)});
+load();importEds();draw();
+</script></body></html>
